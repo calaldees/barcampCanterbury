@@ -1,0 +1,24 @@
+- name: Discord
+  url: https://discord.gg/ExMHeCb
+  icon: images/icons/discord.svg
+- name: X
+  url: https://x.com/BarCampCant
+  icon: images/icons/x.svg
+- name: Facebook
+  url: https://en-gb.facebook.com/barcampcanterbury/
+  icon: images/icons/facebook.svg
+- name: LinkedIn
+  url: https://www.linkedin.com/company/barcamp-canterbury/
+  icon:
+- name: YouTube
+  url: https://www.youtube.com/@BarCampCanterbury
+  icon: images/icons/youtube.svg
+- name: PayPal
+  url: 
+  icon: images/icons/paypal.svg
+- name: EventBrite
+  url: 
+  icon: 
+- name: GitHub
+  url: https://github.com/calaldees/barcampCanterbury
+  icon: images/icons/github.svg

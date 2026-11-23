@@ -1,13 +1,12 @@
 hostname: barcampcanterbury.com
 site: https://www.${hostname}/
 title: BarCamp Canterbury
-description: A free-to-attend community tech unconference in Canterbury UK
+description: A free-to-attend community tech unconference
 logo: /images/barcampcanterbury_logo.svg
 email: admin@${hostname}
 
-navigation:
 
-
+social: !include social.yaml
 events: !include events.yaml
 supportingOrganisations: !include supportingOrganisation.yaml
 

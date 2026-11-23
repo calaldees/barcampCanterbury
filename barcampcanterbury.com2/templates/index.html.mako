@@ -11,7 +11,7 @@
 	<%include file="_og_meta.mako"/>
 
 	<title>${title}</title>
-	<link id="favicon" rel="shortcut icon" type="image/svg" href="images/barcampcanterbury_logo.svg">
+	<link id="favicon" rel="shortcut icon" type="image/svg" href="${logo}">
 
 	##<link rel="stylesheet" href="static/pure-min.css">
 	##<link rel="stylesheet" href="static/grids-responsive-min.css">
@@ -35,14 +35,15 @@ Variable a:${root.a}
 <div class="header">
 	<div class="home-menu pure-menu pure-menu-horizontal pure-menu-fixed">
 		<a class="pure-menu-heading" href="#">
-			<img src="images/barcampcanterbury_logo.svg" class="logo" />
+			<img src="${logo}" class="logo" />
 			${title}
 		</a>
 
 		<ul class="pure-menu-list">
-			<li class="pure-menu-item pure-menu-selected"><a href="#" class="pure-menu-link">Home</a></li>
-			<li class="pure-menu-item"><a href="#" class="pure-menu-link">Tour</a></li>
-			<li class="pure-menu-item"><a href="#" class="pure-menu-link">Sign Up</a></li>
+			<%doc><li class="pure-menu-item pure-menu-selected"><a href="#" class="pure-menu-link">Home</a></li></%doc>
+			% for s in social:
+			<li class="pure-menu-item"><a href="${s.url}" class="pure-menu-link"><img src="${s.icon}" alt="${s.name}"></a></li>
+			% endfor
 		</ul>
 	</div>
 </div>
@@ -50,9 +51,7 @@ Variable a:${root.a}
 <div class="splash-container">
 	<div class="splash">
 		<h1 class="splash-head">${title}</h1>
-		<p class="splash-subhead">
-			Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-		</p>
+		<p class="splash-subhead">${description}</p>
 		<p>
 			<a href="http://purecss.io" class="pure-button pure-button-primary">Get Started</a>
 		</p>
@@ -65,7 +64,6 @@ Variable a:${root.a}
 
 		<div class="pure-g">
 			<div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
-
 				<h3 class="content-subhead">
 					<i class="fa fa-rocket"></i>
 					Get Started Quickly
