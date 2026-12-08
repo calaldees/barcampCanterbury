@@ -10,6 +10,10 @@ social: !include social.yaml
 events: !include events.yaml
 supportingOrganisations: !include supportingOrganisation.yaml
 
+about: !include about.yaml
+
+# -------------------------------------------
+
 root:
   a: 1
   b: !include addition.yaml

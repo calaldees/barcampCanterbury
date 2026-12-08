@@ -9,7 +9,7 @@
   icon: images/icons/facebook.svg
 - name: LinkedIn
   url: https://www.linkedin.com/company/barcamp-canterbury/
-  icon:
+  icon: images/icons/linkedin.svg
 - name: YouTube
   url: https://www.youtube.com/@BarCampCanterbury
   icon: images/icons/youtube.svg
@@ -17,7 +17,7 @@
   url: 
   icon: images/icons/paypal.svg
 - name: EventBrite
-  url: 
+  url: https://www.eventbrite.co.uk/o/853810125
   icon: 
 - name: GitHub
   url: https://github.com/calaldees/barcampCanterbury

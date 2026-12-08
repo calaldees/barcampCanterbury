@@ -1,4 +1,6 @@
 <%
+	from collections.abc import Sequence
+
 	import datetime
 	event = events[0]
 	event_datetime = datetime.datetime.fromisoformat(event.isodatetime)
@@ -58,65 +60,64 @@ Variable a:${root.a}
 	</div>
 </div>
 
+
 <div class="content-wrapper">
+
+<%def name="days_until_event(event_datetime)">
+	## Days Until - JS Dynamic Content
+	<p id="days_until_event"></p>
+	<script>
+		const target_date_str = '${ event_datetime.strftime(r'%m/%d/%Y') }'
+		<%text>
+		const days_between = (d1, d2) => Math.ceil((d1.getTime() - d2.getTime()) / (1000 * 3600 * 24)) // https://linuxhint.com/calculate-days-between-two-dates-javascript/
+		const days = days_between(new Date(target_date_str), new Date())
+		let days_text = ''
+		if      (days > 7) {days_text = `${Math.floor(days/7)} weeks`}
+		else if (days > 0) {days_text =                `${days} days`}
+		if (days_text) {
+			document.getElementById("days_until_event").textContent = `${days_text} until BarCamp`
+		}
+		</%text>
+	</script>
+</%def>
+
+<%def name="section_quad_text(title, sections)">
 	<div class="content">
-		<h2 class="content-head is-center">Excepteur sint occaecat cupidatat.</h2>
-
+		<h2 class="content-head is-center">${title}</h2>
 		<div class="pure-g">
+		% for key, items in sections.items():
 			<div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
-				<h3 class="content-subhead">
-					<i class="fa fa-rocket"></i>
-					Get Started Quickly
-				</h3>
-				<p>
-					Phasellus eget enim eu lectus faucibus vestibulum. Suspendisse sodales pellentesque elementum.
-				</p>
+				<h3 class="content-subhead"><i class="fa fa-rocket"></i>${key.title()}</h3>
+				% if isinstance(items, str):
+				<p>${items}</p>
+				% elif (isinstance(items, Sequence) and len(items) == 1):
+				<p>${items[0]}</p>
+				% elif isinstance(items, Sequence):
+				<ul>
+					% for item in items:
+					<li>${item}</li>
+					% endfor
+				</ul>
+				% endif
 			</div>
-			<div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
-				<h3 class="content-subhead">
-					<i class="fa fa-mobile"></i>
-					Responsive Layouts
-				</h3>
-				<p>
-					Phasellus eget enim eu lectus faucibus vestibulum. Suspendisse sodales pellentesque elementum.
-				</p>
-			</div>
-			<div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
-				<h3 class="content-subhead">
-					<i class="fa fa-th-large"></i>
-					Modular
-				</h3>
-				<p>
-					Phasellus eget enim eu lectus faucibus vestibulum. Suspendisse sodales pellentesque elementum.
-				</p>
-			</div>
-			<div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
-				<h3 class="content-subhead">
-					<i class="fa fa-check-square-o"></i>
-					Plays Nice
-				</h3>
-				<p>
-					Phasellus eget enim eu lectus faucibus vestibulum. Suspendisse sodales pellentesque elementum.
-				</p>
-
-				## Days Until - JS Dynamic Content
-				<p id="days_until_event"></p>
-				<script>
-					const target_date_str = '${ event_datetime.strftime(r'%m/%d/%Y') }'
-					<%text>
-					const days_between = (d1, d2) => Math.ceil((d1.getTime() - d2.getTime()) / (1000 * 3600 * 24)) // https://linuxhint.com/calculate-days-between-two-dates-javascript/
-					const days = days_between(new Date(target_date_str), new Date())
-					let days_text = ''
-					if      (days > 7) {days_text = `${Math.floor(days/7)} weeks`}
-					else if (days > 0) {days_text =                `${days} days`}
-					if (days_text) {
-						document.getElementById("days_until_event").textContent = `${days_text} until BarCamp`
-					}
-					</%text>
-				</script>
-			</div>
+		% endfor
 		</div>
 	</div>
+</%def>
+
+${section_quad_text('About', {
+	'what': about.what,
+	'why': about.why,
+	'where': [
+		event.venue.name,
+		event.venue.address,
+	],
+	'when': [
+		event_datetime.strftime(r'%m/%d/%Y'),
+		days_until_event(event_datetime),
+	]
+})}
+
 
 	<div class="ribbon l-box-lrg pure-g">
 		<div class="l-box-lrg is-center pure-u-1 pure-u-md-1-2 pure-u-lg-2-5">
